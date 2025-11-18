@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Losowanie GAME – prezenty, tiki, tradycje</title>
+<style>
+  body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#111; color:#f5f5f5; margin:0; padding:0; }
+  .wrap { max-width:900px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { text-align:center; margin-bottom:8px; }
+  h2 { margin-top:24px; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:16px 0 24px; }
+  button { border:none; border-radius:999px; padding:10px 18px; cursor:pointer; font-size:15px; font-weight:600; background:#333; color:#f5f5f5; transition:transform .08s ease, box-shadow .08s ease, background .15s ease; }
+  button:hover { transform:translateY(-1px); box-shadow:0 4px 10px rgba(0,0,0,0.6); background:#444; }
+  button:active { transform:translateY(0); box-shadow:none; }
+  .wynik-label { text-transform:uppercase; letter-spacing:.1em; font-size:11px; color:#999; margin-bottom:4px; }
+  #wynikBox { background:#1b1b1b; border-radius:16px; padding:18px 16px; min-height:80px; box-shadow:0 0 0 1px #222; }
+  #wynik { font-size:18px; line-height:1.4; white-space:pre-line; }
+  #opis { margin-top:10px; font-size:13px; color:#bbb; }
+  small { color:#777; font-size:11px; }
+  .footer { margin-top:28px; text-align:center; font-size:11px; color:#666; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Losowanie GAME</h1>
+  <p style="text-align:center;max-width:640px;margin:0 auto 12px;font-size:13px;color:#ccc;">
+    Użyj przycisków albo przypisz tę stronę pod QR-kod. Każde kliknięcie daje nowy wynik z wybranej puli.
+  </p>
+
+  <h2>Wybierz, co losujesz</h2>
+  <div class="buttons">
+    <button onclick="losujPrezentPelnaPula()">🎁 Losuj PREZENT (18 + 50)</button>
+    <button onclick="losujPrezentTylko18()">🎁 Losuj PREZENT (tylko 18 „Prezent komplikuje”)</button>
+    <button onclick="losujTrad()">🎄 Losuj TRADYCJĘ</button>
+    <button onclick="losujTik()">🧠 Losuj TIK / zachowanie</button>
+    <button onclick="losujRel()">👥 Losuj REGUŁĘ RELACYJNĄ</button>
+    <button onclick="losujPakietABC()">🧩 Losuj cały PAKIET postaci (A+B+C)</button>
+  </div>
+
+  <div id="wynikBox">
+    <div class="wynik-label">WYNIK</div>
+    <div id="wynik">Kliknij któryś z przycisków powyżej, żeby wylosować element.</div>
+    <div id="opis"></div>
+  </div>
+
+  <div class="footer">
+    <small>Możesz potem wrzucić ten plik na GitHub Pages / Netlify i zrobić do niego QR-kod.</small>
+  </div>
+</div>
+
+<script>
+function losujZ(tab) {
+  const i = Math.floor(Math.random() * tab.length);
+  return tab[i];
+}
+
+// --- PREZENTY ---
+
+const prezenty18 = [
+  'Złota kokarda wielkości materaca 160×200',
+  'Kaktus, który wygląda na martwy, ale wydaje dźwięki',
+  'Instrukcja po koreańsku do maszynki do fondue',
+  'Słoik z "powietrzem z 1998 roku" – wyraźnie syczy',
+  'Mechaniczny ptak, który co minutę mówi "nie teraz"',
+  'Przenośna sadzarka do ziemniaków z 10 kg ziemi',
+  'Zestaw "Do samodzielnego polerowania księżyca"',
+  'Płaszcz niewidzialności, który działa losowo i tylko na nogi',
+  'Miniaturowe pianino, które samo gra kolędy, ale w molowej tonacji',
+  'Mapa rodzinna pokazująca, kto "zawinił" w 1947 roku',
+  'Świeca zapachowa "stres finansowy" (bardzo realistyczna)',
+  'Wędzone powietrze w kartonie (bardzo wędzi)',
+  'Świąteczne narty halowe — z instrukcją użycia w salonie',
+  'Zegarek, który pokazuje tylko czas twoich błędów',
+  'Zestaw do tresowania pająka (pająk w komplecie…)',
+  'Zjełczałe trufle w szkatułce z melodyjką',
+  '"Własny klon" – figurka 1:1 z plastiku, bardzo ciężka',
+  'Drzewko bonsai, które reaguje na krzyk... rosnąc'
+];
+
+const prezenty50 = [
+  'Samozapalający się wafelek treningowy (pali się zimnym płomieniem).',
+  'Świąteczna rybka, która zmienia kolor, kiedy ktoś kłamie.',
+  'Zestaw "domowy epizod ciszy" – po naciśnięciu przycisku wszystko na 5 sekund milknie.',
+  'Bombka, która odczytuje twoje najgorsze wspomnienia z Wigilii.',
+  'Rękawiczka, która aplikuje balsam… sama z siebie.',
+  'Trąbka, która gra odwrotnie (kiedy chcesz zagrać głośno – jest cicho, i odwrotnie).',
+  'Zestaw "domowy hologram sąsiada", który komentuje wszystko.',
+  'Kompas rodzinnych pretensji – zawsze wskazuje najbliższy konflikt.',
+  'Torba, która zwiększa ciężar proporcjonalnie do stresu właściciela.',
+  'Świeca zapachowa "Atmosfera po awanturze".',
+  'Notatnik, który odczytuje twoje myśli, ale tylko te wstydliwe.',
+  'Zegar, który nie pokazuje czasu – tylko "ile straciłeś przez głupoty".',
+  'Waga łazienkowa mierząca poziom pasywnej agresji.',
+  'Bon na "jeden dzień bycia kimś innym" (nie działa w święta).',
+  'Lampka, która świeci tylko wtedy, gdy ktoś plotkuje o tobie.',
+  'Kubek, który wrzeszczy, jeśli wlejesz za gorący napój.',
+  'Pluszowa choinka, która rzuca cieniami ludzi, których nie lubisz.',
+  'Bombka-lusterko pokazująca "twoją prawdziwą minę, gdy ktoś mówi o polityce".',
+  'Łyżka, która kwestionuje wszystkie twoje decyzje kulinarne.',
+  'Skarpeta z GPS-em, która wraca do właściciela (nawet podczas kłótni).',
+  'Antyczny dzwonek do przywoływania… niezręcznej ciszy.',
+  'Książka, która sama podkreśla twoje błędy życiowe.',
+  'Choinkowy łańcuch, który plącze się zgodnie z poziomem konfliktu rodzinnego.',
+  'Pudełko z odgłosami "twoich najmniej udanych świąt".',
+  'Ręczna pompka do nadmuchiwania ego.',
+  'Zestaw kartek "przepraszam", losowo wybieranych w konfliktach.',
+  'Bombka "przewidująca awarię emocjonalną za 3…2…1…".',
+  'Konfitura z emocji – smak zmienia się w zależności od nastroju.',
+  'Termos, który mówi "to bez sensu" za każdym razem, gdy go otwierasz.',
+  'Miniwiatrak wiejący tylko wtedy, gdy atmosfera robi się zbyt gęsta.',
+  'Szalik, który automatycznie owija się wokół osoby, której nie ufasz.',
+  'Sztuczny piesek szczekający na każdy przejaw pasywnej agresji.',
+  'Ozdoba "czyja kolej na pretensje?" – losuje osobę.',
+  'Lusterko pokazujące, jak naprawdę wyglądasz "w czyichś oczach".',
+  'Zestaw mikrofonów "rodzinne podsłuchy" (działa tylko w kuchni).',
+  'Wspomnieniowy projektor – puszcza najbardziej żenujące sytuacje z rodzinnych imprez.',
+  'Nosorożec z papier-mâché, który zmienia kolor pod wpływem stresu.',
+  'Kalendarz rodzinnych przewinień.',
+  'Patera na ciasto, która przekrzywia się, gdy ktoś kłamie o odchudzaniu.',
+  'Pudełko prezentowe, które nie chce się otworzyć, jeśli masz złe intencje.',
+  'Oscypek, który piszczy, gdy dotknie go ktoś niepowołany.',
+  'Notes z zaklęciem "niech prawda będzie bardziej niewygodna".',
+  'Gałązka jemioły, która improwizuje żarty sytuacyjne.',
+  'Filiżanka, która zmienia smak herbaty w zależności od twojego nastawienia.',
+  'Zestaw "konstruktywna krytyka" – kartki, które nie chcą się rozerwać.',
+  'Kula śnieżna pokazująca alternatywną wersję świąt, w której jesteś bardziej szczęśliwy.',
+  'Rozsypujący się prezent, który składa się z powrotem tylko podczas kłótni.',
+  'Automatyczny przepraszacz – mówi za ciebie "to moja wina".',
+  'Zdalnie sterowana skarpeta chodząca za wybraną osobą.',
+  'Gwiazdka, która emituje "prawdę o twoich intencjach" w postaci światełek.'
+];
+
+const tradycje18 = [
+  'Bitwa na mandarynki o 17:17 (tylko prawa ręka!)',
+  'Test lampkami — każdy świeci lampką na sąsiada i ocenia "aurę"',
+  'Rywalizacja o najgorszy świąteczny sweter (punkty za kicz)',
+  'Milczenie świąteczne — 45 sekund ciszy po każdej wzmiance o pieniądzach',
+  'Rytuał skakania przez prezent, aby "nie być singlem w nowym roku"',
+  'Kolektywne "narzekanie na pogodę" w wersji chóralnej',
+  'Wspólne liczenie plam na suficie — kto znajdzie twarz, ten wygrywa',
+  'Oglądanie prognozy pogody i komentowanie mapy niczym meczu piłkarskiego',
+  'Test zapachów — każdy prezent musi zostać powąchany i oceniony',
+  'Przywoływanie "Domowych Duchów Świątecznych" przez tupanie',
+  'Rytuał składania puzzle 3D o północy, ale nikt nie wie, co to ma przedstawiać',
+  'Konkurs "kto dłużej zniesie kolędę w wersji techno"',
+  'Ceremonia wiązania szalika na osobie, którą "najbardziej lubisz tego dnia"',
+  '"Świąteczna burza mózgów" — każdy musi wymyślić nowy przepis na sałatkę',
+  'Wspólne przestawianie mebli "żeby poprawić energię pokoju"',
+  'Test prezentów — każdy demonstruje działanie, nawet jeśli się nie da',
+  'Zawody "kto dłużej patrzy w choinkę bez mrugnięcia"',
+  'Wybranie najgorszej rzeczy, którą ktoś dziś zrobił/powiedział/przeżył'
+];
+
+const tiki8 = [
+  'Pocierasz dłonie, zanim coś powiesz',
+  'Każde zdanie kończysz "chyba…" ',
+  'Nie możesz usiedzieć – zawsze poprawiasz krzesło',
+  'Powtarzasz ostatnie słowo rozmówcy',
+  'Wciągasz powietrze jakbyś miał coś ważnego powiedzieć… i mówisz banał',
+  'Dotykasz stołu przy każdej decyzji',
+  'Zmieniasz ton głosu na przesadnie miły przy konflikcie',
+  'Reagujesz przesadnym "ojejku!" na drobiazgi'
+];
+
+const relacje8 = [
+  'Zawsze chcesz być mądrzejszy od kuzyna',
+  'Czujesz potrzebę pocieszania wszystkich, nawet agresywnie',
+  'Przy każdej okazji musisz udowodnić, że jesteś "najbardziej zapracowany"',
+  'Rywalizujesz o uwagę dorosłych jak 10-latek',
+  'Masz obsesję, by wszyscy lubili twoje pomysły',
+  'Musisz komentować wygląd innych, nawet jeśli nie chcesz',
+  'Uważasz, że wiesz najlepiej, jak inni powinni żyć',
+  'Nie znosisz, gdy ktoś mówi głośniej od ciebie'
+];
+
+const pakietyABC = [
+  'Pakiet 1:\nA: Zestaw "Mów prawdę przez 24h" – mały dzwoneczek, który brzęczy, gdy kłamiesz\nB: Za każdym razem poprawiasz włosy, nawet jeśli ich nie masz\nC: Masz w pracy opinię osoby "zawsze dyplomatycznej" i boisz się ją stracić',
+  'Pakiet 2:\nA: Samonadmuchujący się fotel, który blokuje przejścia\nB: Mówisz wszystko z opóźnieniem 2-sekundowym (powtarzasz ostatnie 2 słowa)\nC: Próbujesz być niezauważalny na rodzinnych spotkaniach',
+  'Pakiet 3:\nA: Pudełko na nic — za każdym razem, gdy je otwierasz, nic wypada\nB: Zawsze musisz zapukać trzy razy w najbliższą powierzchnię\nC: Jesteś przesadnie racjonalny i nie znosisz rzeczy "bez sensu"',
+  'Pakiet 4:\nA: Czapka, która zaczyna śpiewać, gdy ktoś kogo nie lubisz wchodzi do pokoju\nB: Zbyt długie spojrzenia — każdemu patrzysz w oczy o 2 sekundy za długo\nC: Jesteś skrajnie nieśmiały, więc czapka cię zdradza',
+  'Pakiet 5:\nA: "Magiczna skarpeta", która co jakiś czas zmienia kolor (i zapach)\nB: Co 30 sekund musisz odsunąć coś od siebie o 5 cm\nC: Masz obsesję na punkcie harmonii wizualnej',
+  'Pakiet 6:\nA: Minidron śledzący cię jak papuga, komentujący wydarzenia\nB: Mówisz za cicho i ciągle prosisz: "Przepraszam, co?"\nC: Od lat budujesz wizerunek osoby opanowanej i eleganckiej'
+];
+
+// --- Funkcje UI ---
+
+function pokaz(w, opis) {
+  document.getElementById('wynik').textContent = w;
+  document.getElementById('opis').textContent = opis || '';
+}
+
+function losujPrezentPelnaPula() {
+  const polaczona = prezenty18.concat(prezenty50);
+  const w = losujZ(polaczona);
+  pokaz(w, 'Wylosowano prezent z pełnej puli (18 "komplikuje" + 50 dodatkowych).');
+}
+
+function losujPrezentTylko18() {
+  const w = losujZ(prezenty18);
+  pokaz(w, 'Wylosowano prezent z listy "Prezent komplikuje" (18 sztuk).');
+}
+
+function losujTrad() {
+  const w = losujZ(tradycje18);
+  pokaz(w, 'Wylosowano laicką tradycję rodzinną.');
+}
+
+function losujTik() {
+  const w = losujZ(tiki8);
+  pokaz(w, 'Wylosowano zachowanie / tik – traktuj je jak GAME\'owy silnik sceny.');
+}
+
+function losujRel() {
+  const w = losujZ(relacje8);
+  pokaz(w, 'Wylosowano regułę relacyjną – nastawienie wobec innych postaci.');
+}
+
+function losujPakietABC() {
+  const w = losujZ(pakietyABC);
+  pokaz(w, 'Wylosowano kompletny pakiet postaci (prezent A + tik B + "życie prywatne" C).');
+}
+</script>
+</body>
+</html>
